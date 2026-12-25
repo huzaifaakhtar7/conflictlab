@@ -33,7 +33,8 @@ Figure: `results/exp1_trajectories.png`
 Shared-trunk network, scales 1/1: sum, PCGrad aur normalized ka log-improvement ≈ **5.6–5.7**, yaani farq
 noise ke andar hai. Ye **Kurin et al. 2022** aur **Xin et al. 2022** ki baat se milta hai ke simple sum
 ek bohot mazboot baseline hai.
-Scales 1/10 (imbalance) pe farq aata hai: **normalized 5.87**, PCGrad 5.14, sum 4.63, **MGDA 3.37**.
+Scales 1/10 (imbalance) pe farq aata hai (ye numbers sirf rho=0 ke hain): **normalized 5.87**, PCGrad 5.14, sum 4.63, **MGDA 3.37**.
+rho=+0.9 aur −0.9 pe PCGrad ka mean normalized se thoda zyada hai (5.68 vs 5.58, 5.64 vs 5.53), lekin ye farq noise ke andar hai.
 MGDA ne louder task ko bilkul chhor diya (test loss 2 ≈ 34).
 
 ⚠️ `rho` (task relatedness) se conflict rate zyada nahi badla, kyunke har setting mein ≈ 0.9 raha. **Ye knob
@@ -67,7 +68,7 @@ zyada PDEs chahiye.**
 
 ### Finding 5: Referee (exp4)
 **Phase 1, imitation:** referee ne MGDA ko bohot achhi tarah copy kiya (|α − α_MGDA| ≈ 0.0007). Lekin
-sigmoid kabhi exactly 0 ya 1 nahi deta, is liye ye asal mein **"clipped MGDA"** ban gaya, aur PINN pe
+`train_imitation` labels ko [0.01, 0.99] mein clamp karta hai, is liye ye asal mein **"clipped MGDA"** ban gaya, aur PINN pe
 **sab se achha** chala (k=2: 6.2e-5, k=4: 2.1e-4). Ye Finding 4 se bilkul milta hai.
 
 **Phase 2, RL:** random quadratics pe MGDA se kaafi aage nikla:
